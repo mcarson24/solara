@@ -1,1 +1,15 @@
 @import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-sans: "DM Sans", sans-serif;
+  --font-heading: "Manrope", sans-serif;
+
+  /* Brand Colors */
+  --color-solara-bg: #101211;
+  --color-solara-surface: #191d1b;
+  --color-solara-hover: #222824;
+  --color-solara-border: #2c332e;
+  --color-solara-accent: #d6a85e;
+  --color-solara-muted: #929b94;
+}

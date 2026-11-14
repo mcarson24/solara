@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "title": "Earliest Sunset",
+    "date": "2026-12-07 16:34:00",
+    "pinned": true
+  },
+  {
+    "id": 2,
+    "title": "Winter Solstice",
+    "date": "2026-12-21 15:51:00",
+    "pinned": false
+  },
+  {
+    "id": 3,
+    "title": "Vernal Equinox",
+    "date": "2027-03-20 15:25:00",
+    "pinned": true
+  },
+  {
+    "id": 4,
+    "title": "Sunset after 6PM",
+    "date": "2027-03-09 18:00:00",
+    "pinned": false
+  }
+]
