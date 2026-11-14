@@ -1,21 +1,27 @@
 import { MilestoneCard } from "./MilestoneCard"
 import { type Milestone } from "../types/Milestone"
 
-// const sortedMilestones = (milestones: Milestone[]) => {
-//   return milestones.sort((a, b) => {
-//     console.log(a)
-//   })
-// }
+type MilestoneListProps = {
+  milestones: Milestone[]
+  onTogglePinned: (id: number) => void
+}
 
-export const MilestoneList = ({ milestones }: { milestones: Milestone[] }) => (
+export const MilestoneList = ({
+  milestones,
+  onTogglePinned,
+}: MilestoneListProps) => (
   <div
     id="events-grid"
     className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
   >
-    {milestones
+    {[...milestones]
       .sort((a, b) => Number(b.pinned) - Number(a.pinned))
       .map((milestone: Milestone) => (
-        <MilestoneCard milestone={milestone} key={milestone.id} />
+        <MilestoneCard
+          milestone={milestone}
+          onTogglePinned={onTogglePinned}
+          key={milestone.id}
+        />
       ))}
   </div>
 )

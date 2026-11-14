@@ -1,25 +1,22 @@
-import { useState } from "react"
 import { Pin, PinOff } from "lucide-react"
 import { type Milestone } from "../types/Milestone"
 
 type MilestoneCardProps = {
   milestone: Milestone
+  onTogglePinned: (id: number) => void
 }
 
-export const MilestoneCard = ({ milestone }: MilestoneCardProps) => {
-  const [isPinned, setIsPinned] = useState(milestone.pinned)
-
+export const MilestoneCard = ({
+  milestone,
+  onTogglePinned,
+}: MilestoneCardProps) => {
   const slug = (title: string) => title.replace(" ", "-").toLowerCase()
-
-  const togglePinned = () => {
-    setIsPinned(!isPinned)
-  }
 
   return (
     <article
-      className={`event-card group p-5 rounded-xl border bg-solara-surface hover:bg-solara-hover hover:border-solara-accent/50 transition-all duration-200 hover:-translate-y-1 cursor-pointer ${isPinned ? "border-solara-accent" : "border-solara-border"}`}
+      className={`event-card group p-5 rounded-xl border bg-solara-surface hover:bg-solara-hover hover:border-solara-accent/50 transition-all duration-200 hover:-translate-y-1 cursor-pointer ${milestone.pinned ? "border-solara-accent" : "border-solara-border"}`}
       data-event-id={slug(milestone.title)}
-      data-pinned={isPinned}
+      data-pinned={milestone.pinned}
       data-date={milestone.date}
     >
       <div className="flex justify-between items-start mb-5">
@@ -28,15 +25,15 @@ export const MilestoneCard = ({ milestone }: MilestoneCardProps) => {
         </div>
 
         <div className="flex items-center gap-2">
-          {isPinned ? (
+          {milestone.pinned ? (
             <PinOff
               className="font-bold tracking-wider text-solara-accent"
-              onClick={togglePinned}
+              onClick={() => onTogglePinned(milestone.id)}
             />
           ) : (
             <Pin
               className="font-bold tracking-wider text-solara-accent"
-              onClick={togglePinned}
+              onClick={() => onTogglePinned(milestone.id)}
             />
           )}
         </div>
