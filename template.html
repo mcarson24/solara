@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Solara | Brighter Days Ahead</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["DM Sans", "sans-serif"],
+              heading: ["Manrope", "sans-serif"],
+            },
+            colors: {
+              solara: {
+                bg: "#101211",
+                surface: "#191d1b",
+                hover: "#222824",
+                border: "#2c332e",
+                accent: "#d6a85e",
+                muted: "#929b94",
+              },
+            },
+          },
+        },
+      }
+    </script>
+  </head>
+
+  <body class="min-h-screen bg-solara-bg text-gray-100 font-sans antialiased">
+    <div class="min-h-screen">
+      <!-- ================================= -->
+      <!-- HEADER -->
+      <!-- ================================= -->
+
+      <header
+        class="h-[76px] border-b border-solara-border px-5 lg:px-[5%] flex items-center justify-between"
+      >
+        <!-- BRAND -->
+        <a
+          href="#"
+          class="flex items-center gap-3 font-heading text-2xl font-extrabold tracking-tight"
+        >
+          <svg
+            class="w-9 h-9 text-solara-accent"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+            />
+          </svg>
+          solara
+        </a>
+
+        <!-- NAVIGATION -->
+        <nav class="hidden md:flex items-center gap-9 text-sm">
+          <a
+            href="#"
+            class="text-white border-b-2 border-solara-accent h-[76px] flex items-center px-2"
+            >My Events</a
+          >
+          <a href="#" class="text-solara-muted hover:text-white transition"
+            >Explore</a
+          >
+          <a href="#" class="text-solara-muted hover:text-white transition"
+            >About</a
+          >
+        </nav>
+
+        <!-- HEADER ACTIONS -->
+        <div class="flex items-center gap-3">
+          <button
+            class="bg-solara-accent hover:bg-amber-300 text-neutral-900 font-bold text-sm px-4 py-2.5 rounded-lg transition"
+          >
+            + Add Event
+          </button>
+
+          <button
+            class="w-10 h-10 rounded-full bg-solara-surface border border-solara-border text-sm font-bold hover:bg-solara-hover transition"
+          >
+            JD
+          </button>
+        </div>
+      </header>
+
+      <!-- ================================= -->
+      <!-- MAIN CONTENT -->
+      <!-- ================================= -->
+
+      <main class="max-w-[1400px] mx-auto px-5 lg:px-10 py-10 lg:py-14">
+        <!-- INTRO -->
+        <section class="mb-9">
+          <p
+            class="text-solara-accent text-xs font-bold tracking-[2px] uppercase mb-3"
+          >
+            A LITTLE CLOSER TO SPRING
+          </p>
+
+          <h1
+            class="font-heading text-3xl md:text-5xl font-bold tracking-tight leading-tight"
+          >
+            There's brighter days
+            <span class="text-solara-accent">ahead.</span>
+          </h1>
+
+          <p class="text-solara-muted mt-3 text-sm md:text-base">
+            Keep track of the little milestones that make winter easier.
+          </p>
+        </section>
+
+        <!-- ================================= -->
+        <!-- FEATURED COUNTDOWN -->
+        <!-- ================================= -->
+
+        <section
+          id="featured-event"
+          class="relative overflow-hidden rounded-2xl border border-solara-border bg-[#20231f] min-h-[340px]"
+        >
+          <!-- BACKGROUND IMAGE -->
+          <div class="absolute inset-0 md:w-[42%]">
+            <img
+              src="https://images.unsplash.com/photo-1511497584788-876760111969?w=1200"
+              alt="Snow-covered evergreen forest at sunset"
+              class="w-full h-full object-cover"
+            />
+
+            <div
+              class="absolute inset-0 bg-gradient-to-r from-transparent via-[#20231f]/50 to-[#20231f]"
+            ></div>
+
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-[#20231f]/30 to-transparent"
+            ></div>
+          </div>
+
+          <!-- FEATURED CONTENT -->
+          <div class="relative z-10 md:ml-[38%] p-6 md:p-9">
+            <div class="flex items-start justify-between">
+              <div>
+                <p
+                  class="text-solara-accent text-xs font-bold tracking-widest uppercase flex items-center gap-2"
+                >
+                  <span class="w-2 h-2 rounded-full bg-solara-accent"></span>
+                  Your Next Daylight Milestone
+                </p>
+
+                <h2
+                  id="featured-title"
+                  class="font-heading text-3xl md:text-4xl font-bold mt-3"
+                >
+                  Earliest Sunset
+                </h2>
+
+                <p id="featured-date" class="text-solara-muted mt-1">
+                  Monday, December 7, 2026
+                </p>
+              </div>
+
+              <!-- FEATURED ICON -->
+              <svg
+                class="w-12 h-12 text-solara-accent shrink-0 hidden sm:block"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  d="M12 2v3m0 14v3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M2 12h3m14 0h3"
+                />
+                <path d="M5 16a7 7 0 0 1 14 0H5Z" />
+                <path d="M3 20h18" />
+              </svg>
+            </div>
+
+            <!-- COUNTDOWN -->
+            <div
+              id="featured-countdown"
+              class="flex items-center gap-2 md:gap-5 mt-10"
+            >
+              <div class="flex flex-col gap-1">
+                <span
+                  class="font-heading text-4xl md:text-6xl font-bold tabular-nums"
+                  data-unit="days"
+                  >23</span
+                >
+                <span
+                  class="text-solara-muted text-[9px] tracking-[2px] font-bold"
+                  >DAYS</span
+                >
+              </div>
+
+              <span class="text-2xl text-gray-600 pb-4">:</span>
+
+              <div class="flex flex-col gap-1">
+                <span
+                  class="font-heading text-4xl md:text-6xl font-bold tabular-nums"
+                  data-unit="hours"
+                  >08</span
+                >
+                <span
+                  class="text-solara-muted text-[9px] tracking-[2px] font-bold"
+                  >HOURS</span
+                >
+              </div>
+
+              <span class="text-2xl text-gray-600 pb-4">:</span>
+
+              <div class="flex flex-col gap-1">
+                <span
+                  class="font-heading text-4xl md:text-6xl font-bold tabular-nums"
+                  data-unit="minutes"
+                  >42</span
+                >
+                <span
+                  class="text-solara-muted text-[9px] tracking-[2px] font-bold"
+                  >MINUTES</span
+                >
+              </div>
+
+              <span class="text-2xl text-gray-600 pb-4">:</span>
+
+              <div class="flex flex-col gap-1">
+                <span
+                  class="font-heading text-4xl md:text-6xl font-bold tabular-nums"
+                  data-unit="seconds"
+                  >16</span
+                >
+                <span
+                  class="text-solara-muted text-[9px] tracking-[2px] font-bold"
+                  >SECONDS</span
+                >
+              </div>
+            </div>
+
+            <!-- FEATURED FOOTER -->
+            <div
+              class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-solara-border mt-8 pt-5"
+            >
+              <p
+                id="featured-description"
+                class="text-solara-muted text-xs leading-relaxed max-w-lg"
+              >
+                The earliest sunset of the year. After this, evenings slowly
+                begin getting brighter.
+              </p>
+
+              <button
+                class="text-solara-accent font-bold text-xs whitespace-nowrap hover:text-amber-300 transition"
+              >
+                Explore Milestone →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================= -->
+        <!-- UPCOMING MILESTONES -->
+        <!-- ================================= -->
+
+        <section class="mt-14">
+          <!-- SECTION HEADER -->
+          <div class="flex items-end justify-between mb-6">
+            <div>
+              <p
+                class="text-solara-accent text-xs font-bold tracking-[2px] uppercase mb-2"
+              >
+                LIGHT AT THE END OF WINTER
+              </p>
+
+              <h2 class="font-heading text-2xl md:text-3xl font-bold">
+                Upcoming Milestones
+              </h2>
+
+              <p class="text-solara-muted text-sm mt-2">
+                Every little bit of daylight counts.
+              </p>
+            </div>
+
+            <a
+              href="#"
+              class="text-solara-accent text-sm font-semibold hover:text-amber-300 transition whitespace-nowrap"
+            >
+              View All →
+            </a>
+          </div>
+
+          <!-- EVENT GRID -->
+          <div
+            id="events-grid"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+          >
+            <!-- ================================= -->
+            <!-- PINNED: SPRING -->
+            <!-- ================================= -->
+
+            <article
+              class="event-card group relative p-5 rounded-xl border border-solara-accent bg-gradient-to-br from-[#292820] to-[#1c201d] hover:border-amber-300 transition-all duration-200 hover:-translate-y-1 cursor-pointer"
+              data-event-id="spring-equinox"
+              data-pinned="true"
+              data-date="2027-03-20T00:00:00"
+            >
+              <div class="flex justify-between items-start mb-5">
+                <div
+                  class="w-12 h-12 rounded-full bg-[#293b2e] flex items-center justify-center text-green-400 text-2xl"
+                >
+                  🌱
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <span
+                    class="text-[9px] font-bold tracking-wider text-solara-accent border border-solara-accent/40 bg-solara-accent/10 rounded px-2 py-1"
+                  >
+                    PINNED
+                  </span>
+
+                  <svg
+                    class="w-5 h-5 text-solara-accent"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M16 3l5 5-4 1-4 4v5l-2 2-2-7-7-7 2-2 7 7 7 2 2-2"
+                    />
+                  </svg>
+                </div>
+              </div>
+
+              <h3 class="font-heading font-bold text-base">
+                First Day of Spring
+              </h3>
+
+              <p class="text-solara-muted text-xs mt-1">March 20, 2027</p>
+
+              <div class="flex items-baseline gap-2 mt-5">
+                <span
+                  class="text-solara-accent font-heading text-3xl font-bold"
+                  data-days
+                  >126</span
+                >
+                <span class="text-solara-muted text-xs">days to go</span>
+              </div>
+            </article>
+
+            <!-- ================================= -->
+            <!-- PINNED: SUNSET AFTER 6 -->
+            <!-- ================================= -->
+
+            <article
+              class="event-card group relative p-5 rounded-xl border border-solara-accent/40 bg-gradient-to-br from-[#292820] to-[#1c201d] hover:border-amber-300 transition-all duration-200 hover:-translate-y-1 cursor-pointer"
+              data-event-id="sunset-after-six"
+              data-pinned="true"
+              data-date="2027-03-13T00:00:00"
+            >
+              <div class="flex justify-between items-start mb-5">
+                <div
+                  class="w-12 h-12 rounded-full bg-[#413322] flex items-center justify-center text-solara-accent text-2xl"
+                >
+                  ◷
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <span
+                    class="text-[9px] font-bold tracking-wider text-solara-accent border border-solara-accent/40 bg-solara-accent/10 rounded px-2 py-1"
+                  >
+                    PINNED
+                  </span>
+
+                  <svg
+                    class="w-5 h-5 text-solara-accent"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M16 3l5 5-4 1-4 4v5l-2 2-2-7-7-7 2-2 7 7 7 2 2-2"
+                    />
+                  </svg>
+                </div>
+              </div>
+
+              <h3 class="font-heading font-bold text-base">
+                Sunset After 6 PM
+              </h3>
+
+              <p class="text-solara-muted text-xs mt-1">March 13, 2027</p>
+
+              <div class="flex items-baseline gap-2 mt-5">
+                <span
+                  class="text-solara-accent font-heading text-3xl font-bold"
+                  data-days
+                  >119</span
+                >
+                <span class="text-solara-muted text-xs">days to go</span>
+              </div>
+            </article>
+
+            <!-- ================================= -->
+            <!-- EARLIEST SUNSET -->
+            <!-- ================================= -->
+
+            <article
+              class="event-card group p-5 rounded-xl border border-solara-border bg-solara-surface hover:bg-solara-hover hover:border-solara-accent/50 transition-all duration-200 hover:-translate-y-1 cursor-pointer"
+              data-event-id="earliest-sunset"
+              data-pinned="false"
+              data-date="2026-12-07T00:00:00"
+            >
+              <div class="flex justify-between items-start mb-5">
+                <div
+                  class="w-12 h-12 rounded-full bg-[#413322] flex items-center justify-center text-solara-accent text-2xl"
+                >
+                  ◐
+                </div>
+              </div>
+
+              <h3 class="font-heading font-bold text-base">Earliest Sunset</h3>
+
+              <p class="text-solara-muted text-xs mt-1">December 7, 2026</p>
+
+              <div class="flex items-baseline gap-2 mt-5">
+                <span
+                  class="text-solara-accent font-heading text-3xl font-bold"
+                  data-days
+                  >23</span
+                >
+                <span class="text-solara-muted text-xs">days to go</span>
+              </div>
+            </article>
+
+            <!-- ================================= -->
+            <!-- WINTER SOLSTICE -->
+            <!-- ================================= -->
+
+            <article
+              class="event-card group p-5 rounded-xl border border-solara-border bg-solara-surface hover:bg-solara-hover hover:border-solara-accent/50 transition-all duration-200 hover:-translate-y-1 cursor-pointer"
+              data-event-id="winter-solstice"
+              data-pinned="false"
+              data-date="2026-12-21T00:00:00"
+            >
+              <div class="flex justify-between items-start mb-5">
+                <div
+                  class="w-12 h-12 rounded-full bg-[#253744] flex items-center justify-center text-sky-300 text-2xl"
+                >
+                  ❄
+                </div>
+              </div>
+
+              <h3 class="font-heading font-bold text-base">Winter Solstice</h3>
+
+              <p class="text-solara-muted text-xs mt-1">December 21, 2026</p>
+
+              <div class="flex items-baseline gap-2 mt-5">
+                <span
+                  class="text-solara-accent font-heading text-3xl font-bold"
+                  data-days
+                  >37</span
+                >
+                <span class="text-solara-muted text-xs">days to go</span>
+              </div>
+            </article>
+
+            <!-- ================================= -->
+            <!-- MIDPOINT OF WINTER -->
+            <!-- ================================= -->
+
+            <article
+              class="event-card group p-5 rounded-xl border border-solara-border bg-solara-surface hover:bg-solara-hover hover:border-solara-accent/50 transition-all duration-200 hover:-translate-y-1 cursor-pointer"
+              data-event-id="midwinter"
+              data-pinned="false"
+              data-date="2027-01-20T00:00:00"
+            >
+              <div class="flex justify-between items-start mb-5">
+                <div
+                  class="w-12 h-12 rounded-full bg-[#293b2e] flex items-center justify-center text-green-400 text-2xl"
+                >
+                  🌿
+                </div>
+              </div>
+
+              <h3 class="font-heading font-bold text-base">
+                Midpoint of Winter
+              </h3>
+
+              <p class="text-solara-muted text-xs mt-1">January 20, 2027</p>
+
+              <div class="flex items-baseline gap-2 mt-5">
+                <span
+                  class="text-solara-accent font-heading text-3xl font-bold"
+                  data-days
+                  >67</span
+                >
+                <span class="text-solara-muted text-xs">days to go</span>
+              </div>
+            </article>
+
+            <!-- ================================= -->
+            <!-- SUNSET AFTER 5 -->
+            <!-- ================================= -->
+
+            <article
+              class="event-card group p-5 rounded-xl border border-solara-border bg-solara-surface hover:bg-solara-hover hover:border-solara-accent/50 transition-all duration-200 hover:-translate-y-1 cursor-pointer"
+              data-event-id="sunset-after-five"
+              data-pinned="false"
+              data-date="2027-01-19T00:00:00"
+            >
+              <div class="flex justify-between items-start mb-5">
+                <div
+                  class="w-12 h-12 rounded-full bg-[#453126] flex items-center justify-center text-orange-300 text-2xl"
+                >
+                  ☀
+                </div>
+              </div>
+
+              <h3 class="font-heading font-bold text-base">
+                Sunset After 5 PM
+              </h3>
+
+              <p class="text-solara-muted text-xs mt-1">January 19, 2027</p>
+
+              <div class="flex items-baseline gap-2 mt-5">
+                <span
+                  class="text-solara-accent font-heading text-3xl font-bold"
+                  data-days
+                  >66</span
+                >
+                <span class="text-solara-muted text-xs">days to go</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================================= -->
+        <!-- FOOTER -->
+        <!-- ================================= -->
+
+        <footer
+          class="flex flex-col sm:flex-row justify-between gap-3 border-t border-solara-border mt-14 pt-6 text-solara-muted text-xs"
+        >
+          <div class="flex items-center gap-3">
+            <svg
+              class="w-7 h-7 text-solara-accent"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2"
+              />
+            </svg>
+            <span class="font-heading font-bold text-white text-base"
+              >Solara</span
+            >
+            <span class="border-l border-solara-border pl-4"
+              >Longer days are coming.</span
+            >
+          </div>
+
+          <p>Make today count.</p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
