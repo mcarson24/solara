@@ -1,9 +1,12 @@
 import { Navigation } from "./components/Navigation"
 import { FocusedCountdown } from "./components/FocusedCountdown"
-import { MilestoneCard } from "./components/MilestoneCard"
-import milestones from "./data/milestones.json"
+import { MilestoneList } from "./components/MilestoneList"
+import { type Milestone } from "./types/Milestone"
+import milestoneData from "./data/milestones.json"
 
 import { Sun } from "lucide-react"
+
+const milestones: Milestone[] = milestoneData
 
 export default () => (
   <>
@@ -73,181 +76,7 @@ export default () => (
               </a>
             </div>
 
-            <div
-              id="events-grid"
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
-            >
-              {milestones.map((milestone) => (
-                <MilestoneCard milestone={milestone} key={milestone.id} />
-              ))}
-
-              <article
-                className="event-card group relative p-5 rounded-xl border border-solara-accent/40 bg-gradient-to-br from-[#292820] to-[#1c201d] hover:border-amber-300 transition-all duration-200 hover:-translate-y-1 cursor-pointer"
-                data-event-id="sunset-after-six"
-                data-pinned="true"
-                data-date="2027-03-13T00:00:00"
-              >
-                <div className="flex justify-between items-start mb-5">
-                  <div className="w-12 h-12 rounded-full bg-[#413322] flex items-center justify-center text-solara-accent text-2xl">
-                    ◷
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <span className="text-[9px] font-bold tracking-wider text-solara-accent border border-solara-accent/40 bg-solara-accent/10 rounded px-2 py-1">
-                      PINNED
-                    </span>
-
-                    <svg
-                      className="w-5 h-5 text-solara-accent"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                    >
-                      <path d="M16 3l5 5-4 1-4 4v5l-2 2-2-7-7-7 2-2 7 7 7 2 2-2" />
-                    </svg>
-                  </div>
-                </div>
-
-                <h3 className="font-heading font-bold text-base">
-                  Sunset After 6 PM
-                </h3>
-
-                <p className="text-solara-muted text-xs mt-1">March 13, 2027</p>
-
-                <div className="flex items-baseline gap-2 mt-5">
-                  <span
-                    className="text-solara-accent font-heading text-3xl font-bold"
-                    data-days
-                  >
-                    119
-                  </span>
-                  <span className="text-solara-muted text-xs">days to go</span>
-                </div>
-              </article>
-
-              <article
-                className="event-card group p-5 rounded-xl border border-solara-border bg-solara-surface hover:bg-solara-hover hover:border-solara-accent/50 transition-all duration-200 hover:-translate-y-1 cursor-pointer"
-                data-event-id="earliest-sunset"
-                data-pinned="false"
-                data-date="2026-12-07T00:00:00"
-              >
-                <div className="flex justify-between items-start mb-5">
-                  <div className="w-12 h-12 rounded-full bg-[#413322] flex items-center justify-center text-solara-accent text-2xl">
-                    ◐
-                  </div>
-                </div>
-
-                <h3 className="font-heading font-bold text-base">
-                  Earliest Sunset
-                </h3>
-
-                <p className="text-solara-muted text-xs mt-1">
-                  December 7, 2026
-                </p>
-
-                <div className="flex items-baseline gap-2 mt-5">
-                  <span
-                    className="text-solara-accent font-heading text-3xl font-bold"
-                    data-days
-                  >
-                    23
-                  </span>
-                  <span className="text-solara-muted text-xs">days to go</span>
-                </div>
-              </article>
-
-              <article
-                className="event-card group p-5 rounded-xl border border-solara-border bg-solara-surface hover:bg-solara-hover hover:border-solara-accent/50 transition-all duration-200 hover:-translate-y-1 cursor-pointer"
-                data-event-id="winter-solstice"
-                data-pinned="false"
-                data-date="2026-12-21T00:00:00"
-              >
-                <div className="flex justify-between items-start mb-5">
-                  <div className="w-12 h-12 rounded-full bg-[#253744] flex items-center justify-center text-sky-300 text-2xl">
-                    ❄
-                  </div>
-                </div>
-
-                <h3 className="font-heading font-bold text-base">
-                  Winter Solstice
-                </h3>
-
-                <p className="text-solara-muted text-xs mt-1">
-                  December 21, 2026
-                </p>
-
-                <div className="flex items-baseline gap-2 mt-5">
-                  <span
-                    className="text-solara-accent font-heading text-3xl font-bold"
-                    data-days
-                  >
-                    37
-                  </span>
-                  <span className="text-solara-muted text-xs">days to go</span>
-                </div>
-              </article>
-
-              <article
-                className="event-card group p-5 rounded-xl border border-solara-border bg-solara-surface hover:bg-solara-hover hover:border-solara-accent/50 transition-all duration-200 hover:-translate-y-1 cursor-pointer"
-                data-event-id="midwinter"
-                data-pinned="false"
-                data-date="2027-01-20T00:00:00"
-              >
-                <div className="flex justify-between items-start mb-5">
-                  <div className="w-12 h-12 rounded-full bg-[#293b2e] flex items-center justify-center text-green-400 text-2xl">
-                    🌿
-                  </div>
-                </div>
-
-                <h3 className="font-heading font-bold text-base">
-                  Midpoint of Winter
-                </h3>
-
-                <p className="text-solara-muted text-xs mt-1">
-                  January 20, 2027
-                </p>
-
-                <div className="flex items-baseline gap-2 mt-5">
-                  <span
-                    className="text-solara-accent font-heading text-3xl font-bold"
-                    data-days
-                  >
-                    67
-                  </span>
-                  <span className="text-solara-muted text-xs">days to go</span>
-                </div>
-              </article>
-
-              <article
-                className="event-card group p-5 rounded-xl border border-solara-border bg-solara-surface hover:bg-solara-hover hover:border-solara-accent/50 transition-all duration-200 hover:-translate-y-1 cursor-pointer"
-                data-event-id="sunset-after-five"
-                data-pinned="false"
-                data-date="2027-01-19T00:00:00"
-              >
-                <div className="flex justify-between items-start mb-5">
-                  <div className="w-12 h-12 rounded-full bg-[#453126] flex items-center justify-center text-orange-300 text-2xl">
-                    ☀
-                  </div>
-                </div>
-
-                <h3 className="font-heading font-bold text-base">
-                  Sunset After 5 PM
-                </h3>
-
-                <p className="text-solara-muted text-xs mt-1">
-                  January 19, 2027
-                </p>
-
-                <div className="flex items-baseline gap-2 mt-5">
-                  <span
-                    className="text-solara-accent font-heading text-3xl font-bold"
-                    data-days
-                  >
-                    66
-                  </span>
-                  <span className="text-solara-muted text-xs">days to go</span>
-                </div>
-              </article>
-            </div>
+            <MilestoneList milestones={milestones} />
           </section>
 
           <footer className="flex flex-col sm:flex-row justify-between gap-3 border-t border-solara-border mt-14 pt-6 text-solara-muted text-xs">
