@@ -1,5 +1,6 @@
 import { Pin, PinOff } from "lucide-react"
 import { type Milestone } from "../types/Milestone"
+import moment from "moment"
 
 type MilestoneCardProps = {
   milestone: Milestone
@@ -50,9 +51,8 @@ export const MilestoneCard = ({
           className="text-solara-accent font-heading text-3xl font-bold"
           data-days
         >
-          126
+          {moment(milestone.date).fromNow()}
         </span>
-        <span className="text-solara-muted text-xs">days to go</span>
       </div>
     </article>
   )
