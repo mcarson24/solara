@@ -1,4 +1,3 @@
-import { Sunset } from "lucide-react"
 import Countdown from "react-countdown"
 import { type Milestone } from "../types/Milestone"
 import { MilestoneIcon } from "./MilestoneIcon"
