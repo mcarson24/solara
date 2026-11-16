@@ -1,4 +1,5 @@
 import { Pin, PinOff } from "lucide-react"
+import { MilestoneIcon } from "./MilestoneIcon"
 import { type Milestone } from "../types/Milestone"
 import moment from "moment"
 
@@ -14,6 +15,7 @@ export const MilestoneCard = ({
   onUpdateNextMilestone,
 }: MilestoneCardProps) => {
   const slug = (title: string) => title.replace(" ", "-").toLowerCase()
+  const Icon = MilestoneIcon({ icon: milestone.icon })
 
   return (
     <article
@@ -25,7 +27,9 @@ export const MilestoneCard = ({
     >
       <div className="flex justify-between items-start mb-5">
         <div className="w-12 h-12 rounded-full bg-[#293b2e] flex items-center justify-center text-green-400 text-2xl">
-          🌱
+          {
+            <Icon className="w-6 h-6 text-solara-accent shrink-0 hidden sm:block" />
+          }
         </div>
 
         <div className="flex items-center gap-2">

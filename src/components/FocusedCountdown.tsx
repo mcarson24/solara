@@ -34,6 +34,9 @@ export const FocusedCountdown = ({ milestone }: FocusedCountdownProps) => {
   const readableDate = () => {
     return date().format("LLL")
   }
+
+  const Icon = MilestoneIcon({ icon: milestone.icon })
+
   return (
     <section
       id="featured-event"
@@ -72,12 +75,9 @@ export const FocusedCountdown = ({ milestone }: FocusedCountdownProps) => {
           </div>
 
           {/* <Sunset className="w-12 h-12 text-solara-accent shrink-0 hidden sm:block" /> */}
-          {(() => {
-            const Icon = MilestoneIcon({ icon: milestone.icon })
-            return (
-              <Icon className="w-12 h-12 text-solara-accent shrink-0 hidden sm:block" />
-            )
-          })()}
+          {
+            <Icon className="w-12 h-12 text-solara-accent shrink-0 hidden sm:block" />
+          }
         </div>
 
         <div
