@@ -9,6 +9,10 @@ import { Sun } from "lucide-react"
 
 export default () => {
   const [milestones, setMilestones] = useState<Milestone[]>(milestoneData)
+  const [nextMilestone, setNextMilestone] = useState(milestones[0])
+
+  const updateNextMilestone = (milestone: Milestone) =>
+    setNextMilestone(milestone)
 
   const togglePinned = (id: number) => {
     setMilestones((current) =>
@@ -50,8 +54,8 @@ export default () => {
           </p>
 
           <h1 className="font-heading text-3xl md:text-5xl font-bold tracking-tight leading-tight">
-            There's brighter days
-            <span className="text-solara-accent">ahead.</span>
+            Brighter days are
+            <span className="text-solara-accent"> ahead.</span>
           </h1>
 
           <p className="text-solara-muted mt-3 text-sm md:text-base">
@@ -59,7 +63,7 @@ export default () => {
           </p>
         </section>
 
-        <FocusedCountdown></FocusedCountdown>
+        <FocusedCountdown milestone={nextMilestone}></FocusedCountdown>
 
         <section className="mt-14">
           <div className="flex items-end justify-between mb-6">
@@ -88,6 +92,7 @@ export default () => {
           <MilestoneList
             milestones={milestones}
             onTogglePinned={togglePinned}
+            onUpdateNextMilestone={updateNextMilestone}
           />
         </section>
 
@@ -97,12 +102,7 @@ export default () => {
             <span className="font-heading font-bold text-white text-base">
               Solara
             </span>
-            <span className="border-l border-solara-border pl-4">
-              Brighter days are ahead.
-            </span>
           </div>
-
-          <p>Make today count.</p>
         </footer>
       </main>
     </div>

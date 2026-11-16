@@ -1,8 +1,14 @@
 import { Sunset } from "lucide-react"
 import Countdown from "react-countdown"
+import { type Milestone } from "../types/Milestone"
 import { CountdownRenderer, type CountdownRendererProps } from "./Countdown"
+import moment from "moment"
 
-export const FocusedCountdown = () => {
+type FocusedCountdownProps = {
+  milestone: Milestone
+}
+
+export const FocusedCountdown = ({ milestone }: FocusedCountdownProps) => {
   const renderer = ({
     days,
     hours,
@@ -21,6 +27,12 @@ export const FocusedCountdown = () => {
       )
     }
   }
+
+  const date = () => moment(milestone.date)
+
+  const readableDate = () => {
+    return date().format("LLL")
+  }
   return (
     <section
       id="featured-event"
@@ -28,7 +40,7 @@ export const FocusedCountdown = () => {
     >
       <div className="absolute inset-0 md:w-[42%]">
         <img
-          src="https://images.unsplash.com/photo-1511497584788-876760111969?w=1200"
+          src={`./src/assets/milestones/${milestone.image ? milestone.image : "default.jpg"}`}
           alt="Snow-covered evergreen forest at sunset"
           className="w-full h-full object-cover"
         />
@@ -50,11 +62,11 @@ export const FocusedCountdown = () => {
               id="featured-title"
               className="font-heading text-3xl md:text-4xl font-bold mt-3"
             >
-              Earliest Sunset
+              {milestone.title}
             </h2>
 
             <p id="featured-date" className="text-solara-muted mt-1">
-              Monday, December 7, 2026
+              {readableDate()}
             </p>
           </div>
 
@@ -68,7 +80,7 @@ export const FocusedCountdown = () => {
           <div className="flex flex-col gap-1 font-heading text-4xl md:text-6xl font-bold tabular-nums tracking-widest">
             <Countdown
               renderer={renderer}
-              date={new Date("November 21, 2026 11:11:11")}
+              date={String(date())}
               daysInHours={true}
             />
           </div>
@@ -79,13 +91,12 @@ export const FocusedCountdown = () => {
             id="featured-description"
             className="text-solara-muted text-xs leading-relaxed max-w-lg"
           >
-            The earliest sunset of the year. After this, evenings slowly begin
-            getting brighter.
+            {milestone.info}
           </p>
 
-          <button className="text-solara-accent font-bold text-xs whitespace-nowrap hover:text-amber-300 transition">
+          {/* <button className="text-solara-accent font-bold text-xs whitespace-nowrap hover:text-amber-300 transition">
             Explore Milestone →
-          </button>
+          </button> */}
         </div>
       </div>
     </section>

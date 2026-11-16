@@ -4,11 +4,13 @@ import { type Milestone } from "../types/Milestone"
 type MilestoneListProps = {
   milestones: Milestone[]
   onTogglePinned: (id: number) => void
+  onUpdateNextMilestone: Function
 }
 
 export const MilestoneList = ({
   milestones,
   onTogglePinned,
+  onUpdateNextMilestone,
 }: MilestoneListProps) => (
   <div
     id="events-grid"
@@ -21,6 +23,7 @@ export const MilestoneList = ({
           milestone={milestone}
           onTogglePinned={onTogglePinned}
           key={milestone.id}
+          onUpdateNextMilestone={onUpdateNextMilestone}
         />
       ))}
   </div>

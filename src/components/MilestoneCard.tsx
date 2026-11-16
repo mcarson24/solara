@@ -5,11 +5,13 @@ import moment from "moment"
 type MilestoneCardProps = {
   milestone: Milestone
   onTogglePinned: (id: number) => void
+  onUpdateNextMilestone: Function
 }
 
 export const MilestoneCard = ({
   milestone,
   onTogglePinned,
+  onUpdateNextMilestone,
 }: MilestoneCardProps) => {
   const slug = (title: string) => title.replace(" ", "-").toLowerCase()
 
@@ -19,6 +21,7 @@ export const MilestoneCard = ({
       data-event-id={slug(milestone.title)}
       data-pinned={milestone.pinned}
       data-date={milestone.date}
+      onClick={() => onUpdateNextMilestone(milestone)}
     >
       <div className="flex justify-between items-start mb-5">
         <div className="w-12 h-12 rounded-full bg-[#293b2e] flex items-center justify-center text-green-400 text-2xl">
