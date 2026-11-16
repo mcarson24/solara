@@ -1,6 +1,6 @@
 export const Navigation = () => (
   <nav className="hidden md:flex items-center gap-9 text-sm">
-    <a
+    {/* <a
       href="#"
       className="text-white border-b-2 border-solara-accent h-[76px] flex items-center px-2"
     >
@@ -11,6 +11,6 @@ export const Navigation = () => (
     </a>
     <a href="#" className="text-solara-muted hover:text-white transition">
       About
-    </a>
+    </a> */}
   </nav>
 )
