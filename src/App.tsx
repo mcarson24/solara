@@ -12,6 +12,12 @@ export default () => {
   const updateFocusMilestone = (milestone: Milestone) =>
     setfocusedMilestone(milestone)
 
+  const orderedMilestones = () => {
+    return [...milestones].sort(
+      (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime(),
+    )
+  }
+
   const togglePinned = (id: number) => {
     setMilestones((current) =>
       current.map((milestone) =>
@@ -44,7 +50,7 @@ export default () => {
         <FocusedCountdown milestone={focusedMilestone}></FocusedCountdown>
 
         <MilestoneList
-          milestones={milestones}
+          milestones={orderedMilestones()}
           onTogglePinned={togglePinned}
           onUpdateFocusMilestone={updateFocusMilestone}
           focusedMilestoneId={focusedMilestone.id}
