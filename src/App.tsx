@@ -9,10 +9,10 @@ import { Sun } from "lucide-react"
 
 export default () => {
   const [milestones, setMilestones] = useState<Milestone[]>(milestoneData)
-  const [nextMilestone, setNextMilestone] = useState(milestones[0])
+  const [focusedMilestone, setfocusedMilestone] = useState(milestones[0])
 
-  const updateNextMilestone = (milestone: Milestone) =>
-    setNextMilestone(milestone)
+  const updateFocusMilestone = (milestone: Milestone) =>
+    setfocusedMilestone(milestone)
 
   const togglePinned = (id: number) => {
     setMilestones((current) =>
@@ -63,7 +63,7 @@ export default () => {
           </p>
         </section>
 
-        <FocusedCountdown milestone={nextMilestone}></FocusedCountdown>
+        <FocusedCountdown milestone={focusedMilestone}></FocusedCountdown>
 
         <section className="mt-14">
           <div className="flex items-end justify-between mb-6">
@@ -92,7 +92,8 @@ export default () => {
           <MilestoneList
             milestones={milestones}
             onTogglePinned={togglePinned}
-            onUpdateNextMilestone={updateNextMilestone}
+            onUpdateFocusMilestone={updateFocusMilestone}
+            focusedMilestoneId={focusedMilestone.id}
           />
         </section>
 

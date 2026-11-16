@@ -45,7 +45,7 @@ export const FocusedCountdown = ({ milestone }: FocusedCountdownProps) => {
       <div className="absolute inset-0 md:w-[42%]">
         <img
           src={`./src/assets/milestones/${milestone.image ? milestone.image : "default.jpg"}`}
-          alt="Snow-covered evergreen forest at sunset"
+          // alt="Snow-covered evergreen forest at sunset"
           className="w-full h-full object-cover"
         />
 
