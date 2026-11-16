@@ -1,0 +1,75 @@
+export type CountdownRendererProps = {
+  days: number
+  hours: number
+  minutes: number
+  seconds: number
+  completed?: boolean
+}
+
+export const CountdownRenderer = ({
+  days,
+  hours,
+  minutes,
+  seconds,
+}: CountdownRendererProps) => {
+  return (
+    <div
+      id="featured-countdown"
+      className="flex items-center gap-2 md:gap-5 mt-10"
+    >
+      <div className="flex flex-col gap-1">
+        <span
+          className="font-heading text-4xl md:text-6xl font-bold tabular-nums"
+          data-unit="days"
+        >
+          {days}
+        </span>
+        <span className="text-solara-muted text-[9px] tracking-[2px] font-bold">
+          DAYS
+        </span>
+      </div>
+
+      <span className="text-2xl text-gray-600 pb-4">:</span>
+
+      <div className="flex flex-col gap-1">
+        <span
+          className="font-heading text-4xl md:text-6xl font-bold tabular-nums"
+          data-unit="hours"
+        >
+          {hours}
+        </span>
+        <span className="text-solara-muted text-[9px] tracking-[2px] font-bold">
+          HOURS
+        </span>
+      </div>
+
+      <span className="text-2xl text-gray-600 pb-4">:</span>
+
+      <div className="flex flex-col gap-1">
+        <span
+          className="font-heading text-4xl md:text-6xl font-bold tabular-nums"
+          data-unit="minutes"
+        >
+          {minutes}
+        </span>
+        <span className="text-solara-muted text-[9px] tracking-[2px] font-bold">
+          MINUTES
+        </span>
+      </div>
+
+      <span className="text-2xl text-gray-600 pb-4">:</span>
+
+      <div className="flex flex-col gap-1">
+        <span
+          className="font-heading text-4xl md:text-6xl font-bold tabular-nums"
+          data-unit="seconds"
+        >
+          {seconds}
+        </span>
+        <span className="text-solara-muted text-[9px] tracking-[2px] font-bold">
+          SECONDS
+        </span>
+      </div>
+    </div>
+  )
+}
