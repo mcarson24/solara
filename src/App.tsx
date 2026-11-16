@@ -5,8 +5,6 @@ import { MilestoneList } from "./components/MilestoneList"
 import { type Milestone } from "./types/Milestone"
 import milestoneData from "./data/milestones.json"
 
-import { Sun } from "lucide-react"
-
 export default () => {
   const [milestones, setMilestones] = useState<Milestone[]>(milestoneData)
   const [focusedMilestone, setfocusedMilestone] = useState(milestones[0])
