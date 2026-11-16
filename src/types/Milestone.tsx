@@ -5,4 +5,5 @@ export type Milestone = {
   info?: string
   image?: string
   pinned: boolean
+  icon: string
 }

@@ -1,6 +1,7 @@
 import { Sunset } from "lucide-react"
 import Countdown from "react-countdown"
 import { type Milestone } from "../types/Milestone"
+import { MilestoneIcon } from "./MilestoneIcon"
 import { CountdownRenderer, type CountdownRendererProps } from "./Countdown"
 import moment from "moment"
 
@@ -70,7 +71,13 @@ export const FocusedCountdown = ({ milestone }: FocusedCountdownProps) => {
             </p>
           </div>
 
-          <Sunset className="w-12 h-12 text-solara-accent shrink-0 hidden sm:block" />
+          {/* <Sunset className="w-12 h-12 text-solara-accent shrink-0 hidden sm:block" /> */}
+          {(() => {
+            const Icon = MilestoneIcon({ icon: milestone.icon })
+            return (
+              <Icon className="w-12 h-12 text-solara-accent shrink-0 hidden sm:block" />
+            )
+          })()}
         </div>
 
         <div

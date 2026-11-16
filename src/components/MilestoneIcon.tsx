@@ -1,0 +1,27 @@
+import {
+  RotateCwClock,
+  Sun,
+  Sunrise,
+  Sunset,
+  Sprout,
+  Trees,
+  ThermometerSnowflake,
+  type LucideIcon,
+} from "lucide-react"
+
+const icons: Record<string, LucideIcon> = {
+  RotateCwClock,
+  Sun,
+  Sunrise,
+  Sunset,
+  Sprout,
+  Trees,
+  ThermometerSnowflake,
+}
+
+type MilestoneIconProps = {
+  icon: string
+}
+
+export const MilestoneIcon = ({ icon }: MilestoneIconProps) =>
+  icons[icon ?? ""] ?? Trees
