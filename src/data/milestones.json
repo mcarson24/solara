@@ -114,5 +114,13 @@
     "icon": "RotateCwClock",
     "info": "Clocks move forward one hour as daylight saving time begins.",
     "pinned": false
+  },
+  {
+    "id": 15,
+    "title": "Autumnal Equinox",
+    "date": "2026-09-22 20:05:00",
+    "icon": "Leaf",
+    "info": "ay and night are nearly equal in length, marking the start of astronomical autumn.",
+    "pinned": false
   }
 ]

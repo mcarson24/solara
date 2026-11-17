@@ -1,4 +1,5 @@
 import {
+  Leaf,
   Heart,
   RotateCwClock,
   Sun,
@@ -11,6 +12,7 @@ import {
 } from "lucide-react"
 
 const icons: Record<string, LucideIcon> = {
+  Leaf,
   Heart,
   RotateCwClock,
   Sun,
