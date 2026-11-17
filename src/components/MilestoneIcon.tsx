@@ -26,4 +26,4 @@ type MilestoneIconProps = {
 }
 
 export const MilestoneIcon = ({ icon }: MilestoneIconProps) =>
-  icons[icon ?? ""] ?? Trees
+  icons[icon] ?? Trees
