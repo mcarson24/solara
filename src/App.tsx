@@ -18,11 +18,16 @@ export default () => {
   const updateFocusMilestone = (milestone: Milestone) =>
     setfocusedMilestone(milestone)
 
-  const orderedMilestones = () => {
+  const upcomingMilestones = () => {
     return [...milestones]
-      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()) // Order milestones by date (nearest to furthest away)
       .filter((milestone) => new Date() < new Date(milestone.date)) // Remove milestones that have passed.
-      .sort((a, b) => Number(b.pinned) - Number(a.pinned)) // Sort milestones by pinned status
+      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()) // Order milestones by date (nearest to furthest away)
+  }
+
+  const orderedMilestones = () => {
+    return [...upcomingMilestones()].sort(
+      (a, b) => Number(b.pinned) - Number(a.pinned),
+    ) // Sort milestones by pinned status
   }
 
   const togglePinned = (id: number) => {
@@ -72,7 +77,7 @@ export default () => {
                 <span className="pl-1.5">Upcoming milestones</span>
               </h2>
               <Timeline
-                data={orderedMilestones().slice(0, 5)}
+                data={upcomingMilestones().slice(0, 5)}
                 format="MMMM DD"
                 align="right"
               />
