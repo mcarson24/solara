@@ -6,9 +6,15 @@ import moment from "moment"
 
 type FocusedCountdownProps = {
   milestone: Milestone
+  timelineVisible: boolean
+  onTimelineToggle: Function
 }
 
-export const FocusedCountdown = ({ milestone }: FocusedCountdownProps) => {
+export const FocusedCountdown = ({
+  milestone,
+  timelineVisible,
+  onTimelineToggle,
+}: FocusedCountdownProps) => {
   const renderer = ({
     days,
     hours,
@@ -100,9 +106,21 @@ export const FocusedCountdown = ({ milestone }: FocusedCountdownProps) => {
             {milestone.info}
           </p>
 
-          {/* <button className="text-solara-accent font-bold text-xs whitespace-nowrap hover:text-amber-300 transition">
-            Explore Milestone →
-          </button> */}
+          {!timelineVisible ? (
+            <button
+              className="text-solara-accent font-bold text-xs hover:cursor-pointer whitespace-nowrap hover:text-amber-300 transition"
+              onClick={() => onTimelineToggle()}
+            >
+              Show Upcoming →
+            </button>
+          ) : (
+            <button
+              className="text-solara-accent font-bold text-xs hover:cursor-pointer whitespace-nowrap hover:text-amber-300 transition"
+              onClick={() => onTimelineToggle()}
+            >
+              Hide Upcoming →
+            </button>
+          )}
         </div>
       </div>
     </section>

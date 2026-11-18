@@ -3,6 +3,7 @@ import { Header } from "./components/Header"
 import { FocusedCountdown } from "./components/FocusedCountdown"
 import { MilestoneList } from "./components/MilestoneList"
 import { type Milestone } from "./types/Milestone"
+import { CalendarArrowRight } from "lucide-react"
 import milestoneData from "./data/milestones.json"
 import { Timeline } from "@calendarjs/react"
 import "@calendarjs/ce/dist/style.css"
@@ -12,6 +13,7 @@ import "./index.css"
 export default () => {
   const [milestones, setMilestones] = useState<Milestone[]>(milestoneData)
   const [focusedMilestone, setfocusedMilestone] = useState(milestones[0])
+  const [timelineVisible, setTimelineVisible] = useState(false)
 
   const updateFocusMilestone = (milestone: Milestone) =>
     setfocusedMilestone(milestone)
@@ -32,6 +34,9 @@ export default () => {
       ),
     )
   }
+
+  const onTimelineToggle = () => setTimelineVisible(!timelineVisible)
+
   return (
     <div className="min-h-screen">
       <Header />
@@ -53,19 +58,26 @@ export default () => {
         </section>
 
         <div className="flex flex-row justify-between">
-          <div className="w-5/6">
-            <FocusedCountdown milestone={focusedMilestone}></FocusedCountdown>
+          <div className={timelineVisible ? "w-5/6" : "w-full"}>
+            <FocusedCountdown
+              milestone={focusedMilestone}
+              timelineVisible={timelineVisible}
+              onTimelineToggle={onTimelineToggle}
+            ></FocusedCountdown>
           </div>
-          <div className="w-2/6 px-2">
-            <h2 className="font-heading font-bold text-xl text-right text-solara-accent">
-              Upcoming milestones
-            </h2>
-            <Timeline
-              data={orderedMilestones().slice(0, 5)}
-              format="MMMM DD"
-              align="right"
-            />
-          </div>
+          {timelineVisible && (
+            <div className="w-2/6 px-2">
+              <h2 className="flex justify-end font-heading font-bold text-xl text-solara-accent">
+                <CalendarArrowRight />
+                <span className="pl-1.5">Upcoming milestones</span>
+              </h2>
+              <Timeline
+                data={orderedMilestones().slice(0, 5)}
+                format="MMMM DD"
+                align="right"
+              />
+            </div>
+          )}
         </div>
         <MilestoneList
           milestones={orderedMilestones()}
