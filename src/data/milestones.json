@@ -2,7 +2,7 @@
   {
     "id": 1,
     "title": "Earliest Sunset",
-    "date": "2026-12-07 16:34:00",
+    "date": "2026-12-07T16:34:00",
     "info": "The earliest sunset of the year. After this, evenings slowly begin getting brighter.",
     "image": "earliest-sunset.jpg",
     "icon": "Sunset",
@@ -11,7 +11,7 @@
   {
     "id": 2,
     "title": "Halfway point.",
-    "date": "2027-02-03 12:00:00",
+    "date": "2027-02-03T12:00:00",
     "info": "The halfway point of winter. Spring is on the horizon.",
     "image": "groundhog.jpg",
     "icon": "Heart",

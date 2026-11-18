@@ -41,18 +41,15 @@ export const MilestoneList = ({
       id="events-grid"
       className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
     >
-      {[...milestones]
-        .filter((milestone) => new Date() < new Date(milestone.date)) // Remove milestones that have passed.
-        .sort((a, b) => Number(b.pinned) - Number(a.pinned)) // Sort milestones by pinned status
-        .map((milestone: Milestone) => (
-          <MilestoneCard
-            milestone={milestone}
-            onTogglePinned={onTogglePinned}
-            key={milestone.id}
-            onUpdateFocusMilestone={onUpdateFocusMilestone}
-            focusedMilestone={milestone.id == focusedMilestoneId}
-          />
-        ))}
+      {[...milestones].map((milestone: Milestone) => (
+        <MilestoneCard
+          milestone={milestone}
+          onTogglePinned={onTogglePinned}
+          key={milestone.id}
+          onUpdateFocusMilestone={onUpdateFocusMilestone}
+          focusedMilestone={milestone.id == focusedMilestoneId}
+        />
+      ))}
     </div>
   </section>
 )

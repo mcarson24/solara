@@ -39,7 +39,7 @@ export const FocusedCountdown = ({ milestone }: FocusedCountdownProps) => {
   return (
     <section
       id="featured-event"
-      className="relative overflow-hidden rounded-2xl border border-solara-border bg-[#20231f] min-h-[340px]"
+      className="flex-1 relative overflow-hidden rounded-2xl border border-solara-border bg-[#20231f] min-h-[340px]"
     >
       <div className="absolute inset-0 md:w-[42%]">
         <img

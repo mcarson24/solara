@@ -4,6 +4,8 @@ import { FocusedCountdown } from "./components/FocusedCountdown"
 import { MilestoneList } from "./components/MilestoneList"
 import { type Milestone } from "./types/Milestone"
 import milestoneData from "./data/milestones.json"
+import { Timeline } from "@calendarjs/react"
+import "@calendarjs/ce/dist/style.css"
 
 export default () => {
   const [milestones, setMilestones] = useState<Milestone[]>(milestoneData)
@@ -13,9 +15,10 @@ export default () => {
     setfocusedMilestone(milestone)
 
   const orderedMilestones = () => {
-    return [...milestones].sort(
-      (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime(),
-    )
+    return [...milestones]
+      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()) // Order milestones by date (nearest to furthest away)
+      .filter((milestone) => new Date() < new Date(milestone.date)) // Remove milestones that have passed.
+      .sort((a, b) => Number(b.pinned) - Number(a.pinned)) // Sort milestones by pinned status
   }
 
   const togglePinned = (id: number) => {
@@ -47,8 +50,18 @@ export default () => {
           </p>
         </section>
 
-        <FocusedCountdown milestone={focusedMilestone}></FocusedCountdown>
-
+        <div className="flex flex-row justify-between">
+          <div className="w-5/6">
+            <FocusedCountdown milestone={focusedMilestone}></FocusedCountdown>
+          </div>
+          <div className="w-2/6 ">
+            <Timeline
+              data={orderedMilestones().slice(0, 6)}
+              format="MMMM DD"
+              align="left"
+            />
+          </div>
+        </div>
         <MilestoneList
           milestones={orderedMilestones()}
           onTogglePinned={togglePinned}

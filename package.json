@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@calendarjs/ce": "^1.1.0",
+    "@calendarjs/react": "^1.0.8",
     "@tailwindcss/vite": "^4.3.5",
     "lucide-react": "^1.73.0",
     "moment": "^2.31.0",
