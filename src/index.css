@@ -13,3 +13,16 @@
   --color-solara-accent: #d6a85e;
   --color-solara-muted: #929b94;
 }
+
+:root {
+  --lm-border-color: var(--color-solara-border);
+  --lm-main-color-deep: var(--color-solara-accent);
+}
+
+.lm-timeline-item {
+  color: var(--color-solara-muted);
+}
+
+.lm-timeline-data[data-align="right"] .lm-timeline-item[data-bullet]::before {
+  margin-right: -115px;
+}

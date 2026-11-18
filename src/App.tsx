@@ -7,6 +7,8 @@ import milestoneData from "./data/milestones.json"
 import { Timeline } from "@calendarjs/react"
 import "@calendarjs/ce/dist/style.css"
 
+import "./index.css"
+
 export default () => {
   const [milestones, setMilestones] = useState<Milestone[]>(milestoneData)
   const [focusedMilestone, setfocusedMilestone] = useState(milestones[0])
@@ -54,11 +56,14 @@ export default () => {
           <div className="w-5/6">
             <FocusedCountdown milestone={focusedMilestone}></FocusedCountdown>
           </div>
-          <div className="w-2/6 ">
+          <div className="w-2/6 px-2">
+            <h2 className="font-heading font-bold text-xl text-right text-solara-accent">
+              Upcoming milestones
+            </h2>
             <Timeline
-              data={orderedMilestones().slice(0, 6)}
+              data={orderedMilestones().slice(0, 5)}
               format="MMMM DD"
-              align="left"
+              align="right"
             />
           </div>
         </div>

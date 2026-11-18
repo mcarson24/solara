@@ -1,6 +1,7 @@
 export type Milestone = {
   id: number
   title: string
+  borderColor?: string
   date: string
   info?: string
   image?: string
