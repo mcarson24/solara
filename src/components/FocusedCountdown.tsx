@@ -29,6 +29,7 @@ export const FocusedCountdown = ({
           hours={hours}
           minutes={minutes}
           seconds={seconds}
+          timelineVisible={timelineVisible}
         />
       )
     }
