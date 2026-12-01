@@ -21,7 +21,7 @@ export const FocusedCountdown = ({
     minutes,
     seconds,
     completed,
-  }: CountdownRendererProps) => {
+  }: Omit<CountdownRendererProps, "timelineVisible">) => {
     if (!completed) {
       return (
         <CountdownRenderer
@@ -60,7 +60,7 @@ export const FocusedCountdown = ({
         <div className="absolute inset-0 bg-linear-to-t from-[#20231f]/30 to-transparent"></div>
       </div>
 
-      <div className="relative z-10 md:ml-[38%] p-6 md:p-9">
+      <div className="relative z-10 md:ml-[38%] p-4 sm:p-6 md:p-9">
         <div className="flex items-start justify-between">
           <div>
             <p className="text-solara-accent text-xs font-bold tracking-widest uppercase flex items-center gap-2">
@@ -90,7 +90,7 @@ export const FocusedCountdown = ({
           id="featured-countdown"
           className="flex items-center gap-2 md:gap-5 mt-10"
         >
-          <div className="flex flex-col gap-1 font-heading text-4xl md:text-6xl font-bold tabular-nums tracking-widest">
+          <div className="min-w-0 flex flex-col gap-1 font-heading text-4xl md:text-6xl font-bold tabular-nums sm:tracking-widest">
             <Countdown
               renderer={renderer}
               date={String(date())}
@@ -107,21 +107,21 @@ export const FocusedCountdown = ({
             {milestone.info}
           </p>
 
-          {!timelineVisible ? (
-            <button
-              className="text-solara-accent font-bold text-xs hover:cursor-pointer whitespace-nowrap hover:text-amber-300 transition"
-              onClick={() => onTimelineToggle()}
-            >
-              Show Upcoming →
-            </button>
-          ) : (
-            <button
-              className="text-solara-accent font-bold text-xs hover:cursor-pointer whitespace-nowrap hover:text-amber-300 transition"
-              onClick={() => onTimelineToggle()}
-            >
-              Hide Upcoming →
-            </button>
-          )}
+          <button
+            type="button"
+            aria-expanded={timelineVisible}
+            aria-controls="upcoming-timeline"
+            className="min-h-11 self-start text-solara-accent font-bold text-xs hover:cursor-pointer whitespace-nowrap hover:text-amber-300 transition sm:shrink-0 sm:self-auto"
+            onClick={() => onTimelineToggle()}
+          >
+            {timelineVisible ? "Hide" : "Show"} Upcoming{" "}
+            <span aria-hidden="true" className="min-[1100px]:hidden">
+              {timelineVisible ? "↑" : "↓"}
+            </span>
+            <span aria-hidden="true" className="hidden min-[1100px]:inline">
+              →
+            </span>
+          </button>
         </div>
       </div>
     </section>

@@ -62,8 +62,10 @@ export default () => {
           </p>
         </section>
 
-        <div className="flex flex-row justify-between">
-          <div className={timelineVisible ? "w-5/6" : "w-full"}>
+        <div
+          className={`grid grid-cols-1 gap-6 ${timelineVisible ? "min-[1100px]:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_22rem]" : ""}`}
+        >
+          <div className="min-w-0">
             <FocusedCountdown
               milestone={focusedMilestone}
               timelineVisible={timelineVisible}
@@ -71,17 +73,24 @@ export default () => {
             ></FocusedCountdown>
           </div>
           {timelineVisible && (
-            <div className="w-2/6 px-2">
-              <h2 className="flex justify-end font-heading font-bold text-xl text-solara-accent">
-                <CalendarArrowRight />
-                <span className="pl-1.5">Upcoming milestones</span>
+            <aside
+              id="upcoming-timeline"
+              aria-labelledby="upcoming-timeline-title"
+              className="min-w-0 rounded-2xl border border-solara-border bg-solara-surface p-4 sm:p-6 min-[1100px]:border-0 min-[1100px]:bg-transparent min-[1100px]:p-0 min-[1100px]:px-2"
+            >
+              <h2
+                id="upcoming-timeline-title"
+                className="flex items-center gap-2 font-heading font-bold text-lg sm:text-xl text-solara-accent min-[1100px]:justify-end"
+              >
+                <CalendarArrowRight className="h-5 w-5 shrink-0" />
+                <span>Upcoming milestones</span>
               </h2>
               <Timeline
                 data={upcomingMilestones().slice(0, 5)}
                 format="MMMM DD"
                 align="right"
               />
-            </div>
+            </aside>
           )}
         </div>
         <MilestoneList
