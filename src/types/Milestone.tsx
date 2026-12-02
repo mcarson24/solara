@@ -1,5 +1,6 @@
 export type Milestone = {
   id: number
+  type: "event" | "fraction"
   title: string
   borderColor?: string
   date: string

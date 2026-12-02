@@ -6,6 +6,19 @@ import ts from "typescript"
 
 process.env.TZ = "America/New_York"
 
+test("every milestone declares the correct event or fraction type", () => {
+  const milestones = JSON.parse(readFileSync(
+    new URL("../src/data/milestones.json", import.meta.url), "utf8",
+  ))
+  for (const milestone of milestones) {
+    assert.equal(
+      milestone.type,
+      milestone.id === 2 || milestone.id >= 16 ? "fraction" : "event",
+      milestone.title,
+    )
+  }
+})
+
 const loadModule = (path, imports = {}) => {
   const source = readFileSync(new URL(path, import.meta.url), "utf8")
   const { outputText } = ts.transpileModule(source, {
@@ -26,6 +39,22 @@ const loadModule = (path, imports = {}) => {
   })
   return exports
 }
+
+test("marker styles use the explicit type rather than the milestone title", (t) => {
+  const milestones = [
+    { id: 100, type: "event", title: "1/3 of winter complete", date: "2027-01-19T16:00:00" },
+    { id: 101, type: "fraction", title: "Renamed checkpoint", date: "2027-02-03T12:00:00" },
+  ]
+  const app = mountProgress(t, "2026-12-02T12:00:00", milestones)
+  const markers = findElements(app.tree, "li")
+  assert.equal(markers[0].props["data-milestone-kind"], "event")
+  assert.equal(markers[1].props["data-milestone-kind"], "fraction")
+  const eventPoint = findElements(markers[0], "span")[0]
+  const fractionPoint = findElements(markers[1], "span")[0]
+  assert.ok(eventPoint.props.className.includes("h-3 w-3 border-2"))
+  assert.ok(fractionPoint.props.className.includes("h-1.5 w-1.5"))
+  app.unmount()
+})
 
 const mountProgress = (t, date, milestones = [], onSelectMilestone = () => {}) => {
   t.mock.timers.enable({
@@ -147,14 +176,16 @@ test("positions all 13 fractions chronologically and selects the original milest
     [3, 5], [2, 3], [7, 10], [3, 4], [4, 5], [9, 10],
   ]
   assert.equal(markers.length, 13)
+  const fractionMilestones = milestones.filter((milestone) => milestone.type === "fraction")
+    .sort((a, b) => new Date(a.date) - new Date(b.date))
   expected.forEach(([n, d], index) => {
     assert.ok(Math.abs(parseFloat(markers[index].props.style.left) - n / d * 100) < 1e-10)
-    assert.ok(buttons[index].props["aria-label"].startsWith(`${n}/${d} of winter complete`))
+    assert.ok(buttons[index].props["aria-label"].startsWith(fractionMilestones[index].title))
     assert.equal(buttons[index].props["aria-label"].includes(", reached"), index <= 6)
     const point = findElements(buttons[index], "span")[0]
     assert.ok(point.props.className.includes("h-1.5 w-1.5"))
     const label = findElements(buttons[index], "span").find(
-      (span) => span.props.children === `${n}/${d}`,
+      (span) => span.props.children === fractionMilestones[index].title,
     )
     assert.ok(label.props.className.includes("invisible"))
     assert.ok(label.props.className.includes("group-hover:visible"))

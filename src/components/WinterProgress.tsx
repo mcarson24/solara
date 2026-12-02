@@ -44,13 +44,9 @@ export const WinterProgress = ({
         date >= new Date(2027, 2, 21)
       ) return []
 
-      const fraction =
-        milestone.title.match(/^(\d+\/\d+) of winter complete$/)?.[1] ??
-        (/^Halfway point\.?$/i.test(milestone.title) ? "1/2" : undefined)
       return [
         {
           milestone,
-          fraction,
           position: getWinterProgress(date).percentage,
         },
       ]
@@ -93,7 +89,8 @@ export const WinterProgress = ({
               aria-label="Winter milestones"
               className="relative h-12"
             >
-              {progressMilestones.map(({ milestone, fraction, position }) => {
+              {progressMilestones.map(({ milestone, position }) => {
+                const isFraction = milestone.type === "fraction"
                 const reached = percentage >= position
                 const date = new Date(milestone.date).toLocaleDateString(
                   undefined,
@@ -107,20 +104,20 @@ export const WinterProgress = ({
                   <li
                     key={milestone.id}
                     className="absolute top-0 -translate-x-1/2 hover:z-20 focus-within:z-20"
-                    data-milestone-kind={fraction ? "fraction" : "event"}
+                    data-milestone-kind={milestone.type}
                     style={{ left: `${position}%` }}
                   >
                     <button
                       type="button"
                       onClick={() => onSelectMilestone(milestone)}
-                      aria-label={`${fraction ? `${fraction} of winter complete` : milestone.title}, ${date}${reached ? ", reached" : ""}. Focus milestone.`}
+                      aria-label={`${milestone.title}, ${date}${reached ? ", reached" : ""}. Focus milestone.`}
                       title={`${milestone.title} — ${date}\n${milestone.info}`}
                       className={`group relative -top-3 flex h-3 w-3 items-center justify-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solara-accent hover:cursor-pointer ${reached ? "text-solara-accent" : "text-solara-muted"}`}
                     >
                       <span
                         aria-hidden="true"
                         className={`shrink-0 rounded-full group-hover:scale-125 ${
-                          fraction
+                          isFraction
                             ? `h-1.5 w-1.5 ${reached ? "bg-solara-foreground" : "bg-solara-muted"}`
                             : `h-3 w-3 border-2 border-solara-accent ${reached ? "bg-solara-accent" : "bg-solara-surface"}`
                         }`}
@@ -129,7 +126,7 @@ export const WinterProgress = ({
                         aria-hidden="true"
                         className={`pointer-events-none invisible absolute top-5 w-max max-w-48 rounded-md border border-solara-border bg-solara-surface px-2 py-1 text-center text-xs font-bold text-solara-accent group-hover:visible group-focus-visible:visible ${position < 15 ? "left-0" : position > 85 ? "right-0" : ""}`}
                       >
-                        {fraction ?? milestone.title}
+                        {milestone.title}
                       </span>
                     </button>
                   </li>
