@@ -149,6 +149,12 @@ test("positions all 13 fractions chronologically and selects the original milest
     assert.ok(Math.abs(parseFloat(markers[index].props.style.left) - n / d * 100) < 1e-10)
     assert.ok(buttons[index].props["aria-label"].startsWith(`${n}/${d} of winter complete`))
     assert.equal(buttons[index].props["aria-label"].includes(", reached"), index <= 6)
+    const label = findElements(buttons[index], "span").find(
+      (span) => span.props.children === `${n}/${d}`,
+    )
+    assert.ok(label.props.className.includes("invisible"))
+    assert.ok(label.props.className.includes("group-hover:visible"))
+    assert.ok(label.props.className.includes("group-focus-visible:visible"))
   })
   buttons[6].props.onClick()
   assert.equal(selected, milestones.find((milestone) => milestone.id === 2))

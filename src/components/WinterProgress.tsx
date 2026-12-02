@@ -36,15 +36,18 @@ export const WinterProgress = ({
   const displayedPercentage = Math.floor(percentage)
   const fractionMilestones = milestones
     .flatMap((milestone) => {
-      const fraction = milestone.title.match(/^(\d+\/\d+) of winter complete$/)?.[1]
-        ?? (/^Halfway point\.?$/i.test(milestone.title) ? "1/2" : undefined)
+      const fraction =
+        milestone.title.match(/^(\d+\/\d+) of winter complete$/)?.[1] ??
+        (/^Halfway point\.?$/i.test(milestone.title) ? "1/2" : undefined)
       if (!fraction) return []
 
-      return [{
-        milestone,
-        fraction,
-        position: getWinterProgress(new Date(milestone.date)).percentage,
-      }]
+      return [
+        {
+          milestone,
+          fraction,
+          position: getWinterProgress(new Date(milestone.date)).percentage,
+        },
+      ]
     })
     .sort((a, b) => a.position - b.position)
 
@@ -80,13 +83,19 @@ export const WinterProgress = ({
               />
             </div>
 
-            <ol aria-label="Winter fraction milestones" className="relative h-20">
-              {fractionMilestones.map(({ milestone, fraction, position }, index) => {
+            <ol
+              aria-label="Winter fraction milestones"
+              className="relative h-12"
+            >
+              {fractionMilestones.map(({ milestone, fraction, position }) => {
                 const reached = percentage >= position
-                const date = new Date(milestone.date).toLocaleDateString(undefined, {
-                  month: "short",
-                  day: "numeric",
-                })
+                const date = new Date(milestone.date).toLocaleDateString(
+                  undefined,
+                  {
+                    month: "short",
+                    day: "numeric",
+                  },
+                )
 
                 return (
                   <li
@@ -99,17 +108,16 @@ export const WinterProgress = ({
                       onClick={() => onSelectMilestone(milestone)}
                       aria-label={`${fraction} of winter complete, ${date}${reached ? ", reached" : ""}. Focus milestone.`}
                       title={`${milestone.title} — ${date}\n${milestone.info}`}
-                      className={`group relative flex w-5 flex-col items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solara-accent hover:cursor-pointer ${reached ? "text-solara-accent" : "text-solara-muted"}`}
+                      className={`group relative -top-3 flex h-3 w-5 justify-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solara-accent hover:cursor-pointer ${reached ? "text-solara-accent" : "text-solara-muted"}`}
                     >
                       <span
                         aria-hidden="true"
-                        className={`absolute -top-3 h-3 w-3 rounded-full border-2 border-solara-accent group-hover:scale-125 ${reached ? "bg-solara-accent" : "bg-solara-surface"}`}
+                        className={`h-3 w-3 rounded-full border-2 border-solara-accent group-hover:scale-125 ${reached ? "bg-solara-accent" : "bg-solara-surface"}`}
                       />
                       <span
                         aria-hidden="true"
-                        className={`w-px bg-solara-border ${index % 2 === 0 ? "h-3" : "h-9"}`}
-                      />
-                      <span className="mt-1 text-xs font-bold whitespace-nowrap group-hover:text-solara-accent">
+                        className="pointer-events-none invisible absolute top-5 rounded-md border border-solara-border bg-solara-surface px-2 py-1 text-xs font-bold whitespace-nowrap text-solara-accent group-hover:visible group-focus-visible:visible"
+                      >
                         {fraction}
                       </span>
                     </button>
