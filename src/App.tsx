@@ -58,7 +58,7 @@ export default () => {
 
   const upcomingMilestones = () => {
     return [...milestones]
-      .filter((milestone) => new Date(2026, 12, 15) < new Date(milestone.date)) // Remove milestones that have passed.
+      .filter((milestone) => new Date() < new Date(milestone.date)) // Remove milestones that have passed.
       .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()) // Order milestones by date (nearest to furthest away)
   }
 
