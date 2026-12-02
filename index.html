@@ -5,8 +5,16 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>solara</title>
+    <script>
+      (() => {
+        const match = document.cookie.match(/(?:^|; )theme=(dark|light)/)
+        const theme = match ? match[1] : "dark"
+        document.documentElement.classList.toggle("dark", theme === "dark")
+        document.documentElement.style.colorScheme = theme
+      })()
+    </script>
   </head>
-  <body class="min-h-screen bg-solara-bg text-gray-100 font-sans antialiased">
+  <body class="min-h-screen bg-solara-bg text-solara-foreground font-sans antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

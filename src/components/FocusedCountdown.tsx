@@ -46,18 +46,18 @@ export const FocusedCountdown = ({
   return (
     <section
       id="featured-event"
-      className="flex-1 relative overflow-hidden rounded-2xl border border-solara-border bg-[#20231f] min-h-[340px]"
+      className="flex-1 relative overflow-hidden rounded-2xl border border-solara-border bg-solara-featured min-h-[340px]"
     >
       <div className="absolute inset-0 md:w-[42%]">
         <img
           src={`./src/assets/milestones/${milestone.image ? milestone.image : "default.jpg"}`}
-          // alt="Snow-covered evergreen forest at sunset"
+          alt=""
           className="w-full h-full object-cover"
         />
 
-        <div className="absolute inset-0 bg-linear-to-r from-transparent via-[#20231f]/50 to-[#20231f]"></div>
+        <div className="absolute inset-0 bg-linear-to-r from-transparent via-solara-featured/50 to-solara-featured"></div>
 
-        <div className="absolute inset-0 bg-linear-to-t from-[#20231f]/30 to-transparent"></div>
+        <div className="absolute inset-0 bg-linear-to-t from-solara-featured/30 to-transparent"></div>
       </div>
 
       <div className="relative z-10 md:ml-[38%] p-4 sm:p-6 md:p-9">

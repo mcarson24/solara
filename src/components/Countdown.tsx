@@ -33,7 +33,7 @@ export const CountdownRenderer = ({
         </span>
       </div>
 
-      <span className="text-2xl text-gray-600 pb-4">:</span>
+      <span className="text-2xl text-solara-muted/50 pb-4">:</span>
 
       <div className="flex flex-col gap-1">
         <span
@@ -47,7 +47,7 @@ export const CountdownRenderer = ({
         </span>
       </div>
 
-      <span className="text-2xl text-gray-600 pb-4">:</span>
+      <span className="text-2xl text-solara-muted/50 pb-4">:</span>
 
       <div className="flex flex-col gap-1">
         <span
@@ -61,7 +61,7 @@ export const CountdownRenderer = ({
         </span>
       </div>
 
-      <span className="text-2xl text-gray-600 pb-4">:</span>
+      <span className="text-2xl text-solara-muted/50 pb-4">:</span>
 
       <div className="flex flex-col gap-1">
         <span

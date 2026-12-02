@@ -1,26 +1,33 @@
+import { Moon, Sun } from "lucide-react"
+import { useTheme } from "../hooks/useTheme"
 import { Navigation } from "./Navigation"
-import { Sun } from "lucide-react"
 
-export const Header = () => (
-  <header className="h-[76px] px-5 lg:px-[5%] flex items-center justify-between">
-    <a
-      href="#"
-      className="flex items-center gap-3 font-heading text-2xl font-extrabold tracking-tight"
-    >
-      <Sun className="w-9 h-9 text-solara-accent" />
-      solara
-    </a>
+export const Header = () => {
+  const { theme, toggleTheme } = useTheme()
 
-    <Navigation></Navigation>
+  return (
+    <header className="h-[76px] px-5 lg:px-[5%] flex items-center justify-between">
+      <a
+        href="#"
+        className="flex items-center gap-3 font-heading text-2xl font-extrabold tracking-tight"
+      >
+        <Sun className="w-9 h-9 text-solara-accent" />
+        solara
+      </a>
 
-    <div className="flex items-center gap-3">
-      {/* <button className="bg-solara-accent hover:bg-amber-300 text-neutral-900 font-bold text-sm px-4 py-2.5 rounded-lg transition">
-        + Add Milestone
-      </button> */}
+      <Navigation />
 
-      {/* <button className="w-10 h-10 rounded-full bg-solara-surface border border-solara-border text-sm font-bold hover:bg-solara-hover transition">
-        JD
-      </button> */}
-    </div>
-  </header>
-)
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          onClick={toggleTheme}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-solara-border bg-solara-surface text-solara-foreground transition hover:bg-solara-hover hover:text-solara-accent"
+          aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+        >
+          {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+        </button>
+      </div>
+    </header>
+  )
+}
