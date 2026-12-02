@@ -34,18 +34,24 @@ export const WinterProgress = ({
 
   const { totalDays, completedDays, percentage } = getWinterProgress(now)
   const displayedPercentage = Math.floor(percentage)
-  const fractionMilestones = milestones
+  const progressMilestones = milestones
     .flatMap((milestone) => {
+      const date = new Date(milestone.date)
+      // Include the spring equinox on the closing date as the 100% endpoint.
+      if (
+        !Number.isFinite(date.getTime()) ||
+        date < new Date(2026, 11, 21) ||
+        date >= new Date(2027, 2, 21)
+      ) return []
+
       const fraction =
         milestone.title.match(/^(\d+\/\d+) of winter complete$/)?.[1] ??
         (/^Halfway point\.?$/i.test(milestone.title) ? "1/2" : undefined)
-      if (!fraction) return []
-
       return [
         {
           milestone,
           fraction,
-          position: getWinterProgress(new Date(milestone.date)).percentage,
+          position: getWinterProgress(date).percentage,
         },
       ]
     })
@@ -66,7 +72,7 @@ export const WinterProgress = ({
       </div>
 
       <div className="mt-3 overflow-x-auto">
-        <div className="min-w-[640px] pt-2 pb-1">
+        <div className="min-w-[640px] px-3 pt-2 pb-1">
           <div className="relative">
             <div
               role="progressbar"
@@ -84,10 +90,10 @@ export const WinterProgress = ({
             </div>
 
             <ol
-              aria-label="Winter fraction milestones"
+              aria-label="Winter milestones"
               className="relative h-12"
             >
-              {fractionMilestones.map(({ milestone, fraction, position }) => {
+              {progressMilestones.map(({ milestone, fraction, position }) => {
                 const reached = percentage >= position
                 const date = new Date(milestone.date).toLocaleDateString(
                   undefined,
@@ -100,25 +106,30 @@ export const WinterProgress = ({
                 return (
                   <li
                     key={milestone.id}
-                    className="absolute top-0 -translate-x-1/2"
+                    className="absolute top-0 -translate-x-1/2 hover:z-20 focus-within:z-20"
+                    data-milestone-kind={fraction ? "fraction" : "event"}
                     style={{ left: `${position}%` }}
                   >
                     <button
                       type="button"
                       onClick={() => onSelectMilestone(milestone)}
-                      aria-label={`${fraction} of winter complete, ${date}${reached ? ", reached" : ""}. Focus milestone.`}
+                      aria-label={`${fraction ? `${fraction} of winter complete` : milestone.title}, ${date}${reached ? ", reached" : ""}. Focus milestone.`}
                       title={`${milestone.title} — ${date}\n${milestone.info}`}
-                      className={`group relative -top-3 flex h-3 w-5 justify-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solara-accent hover:cursor-pointer ${reached ? "text-solara-accent" : "text-solara-muted"}`}
+                      className={`group relative -top-3 flex h-3 w-3 items-center justify-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solara-accent hover:cursor-pointer ${reached ? "text-solara-accent" : "text-solara-muted"}`}
                     >
                       <span
                         aria-hidden="true"
-                        className={`h-3 w-3 rounded-full border-2 border-solara-accent group-hover:scale-125 ${reached ? "bg-solara-accent" : "bg-solara-surface"}`}
+                        className={`shrink-0 rounded-full group-hover:scale-125 ${
+                          fraction
+                            ? `h-1.5 w-1.5 ${reached ? "bg-solara-foreground" : "bg-solara-muted"}`
+                            : `h-3 w-3 border-2 border-solara-accent ${reached ? "bg-solara-accent" : "bg-solara-surface"}`
+                        }`}
                       />
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none invisible absolute top-5 rounded-md border border-solara-border bg-solara-surface px-2 py-1 text-xs font-bold whitespace-nowrap text-solara-accent group-hover:visible group-focus-visible:visible"
+                        className={`pointer-events-none invisible absolute top-5 w-max max-w-48 rounded-md border border-solara-border bg-solara-surface px-2 py-1 text-center text-xs font-bold text-solara-accent group-hover:visible group-focus-visible:visible ${position < 15 ? "left-0" : position > 85 ? "right-0" : ""}`}
                       >
-                        {fraction}
+                        {fraction ?? milestone.title}
                       </span>
                     </button>
                   </li>

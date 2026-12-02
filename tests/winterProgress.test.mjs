@@ -138,8 +138,10 @@ test("positions all 13 fractions chronologically and selects the original milest
   const app = mountProgress(t, "2027-02-03T12:00:00", milestones, (milestone) => {
     selected = milestone
   })
-  const markers = findElements(app.tree, "li")
-  const buttons = findElements(app.tree, "button")
+  const markers = findElements(app.tree, "li").filter(
+    (marker) => marker.props["data-milestone-kind"] === "fraction",
+  )
+  const buttons = markers.flatMap((marker) => findElements(marker, "button"))
   const expected = [
     [1, 10], [1, 5], [1, 4], [3, 10], [1, 3], [2, 5], [1, 2],
     [3, 5], [2, 3], [7, 10], [3, 4], [4, 5], [9, 10],
@@ -149,6 +151,8 @@ test("positions all 13 fractions chronologically and selects the original milest
     assert.ok(Math.abs(parseFloat(markers[index].props.style.left) - n / d * 100) < 1e-10)
     assert.ok(buttons[index].props["aria-label"].startsWith(`${n}/${d} of winter complete`))
     assert.equal(buttons[index].props["aria-label"].includes(", reached"), index <= 6)
+    const point = findElements(buttons[index], "span")[0]
+    assert.ok(point.props.className.includes("h-1.5 w-1.5"))
     const label = findElements(buttons[index], "span").find(
       (span) => span.props.children === `${n}/${d}`,
     )
@@ -158,5 +162,39 @@ test("positions all 13 fractions chronologically and selects the original milest
   })
   buttons[6].props.onClick()
   assert.equal(selected, milestones.find((milestone) => milestone.id === 2))
+  app.unmount()
+})
+
+test("shows winter events as larger yellow circles and excludes out-of-season dates", (t) => {
+  const milestones = JSON.parse(readFileSync(
+    new URL("../src/data/milestones.json", import.meta.url), "utf8",
+  ))
+  const invalid = { ...milestones[0], id: 999, date: "invalid" }
+  let selected
+  const app = mountProgress(t, "2027-02-03T12:00:00", [...milestones, invalid], (milestone) => {
+    selected = milestone
+  })
+  const events = findElements(app.tree, "li").filter(
+    (marker) => marker.props["data-milestone-kind"] === "event",
+  )
+  assert.equal(events.length, 12)
+  const buttons = events.flatMap((marker) => findElements(marker, "button"))
+  const titles = buttons.map((button) => button.props.title)
+  assert.ok(!titles.some((title) => title.startsWith("Earliest Sunset")))
+  assert.ok(!titles.some((title) => title.startsWith("Autumnal Equinox")))
+  assert.ok(!titles.some((title) => title.includes("invalid")))
+  buttons.forEach((button) => {
+    const [point, label] = findElements(button, "span")
+    assert.ok(point.props.className.includes("h-3 w-3 border-2 border-solara-accent"))
+    assert.ok(label.props.className.includes("invisible"))
+    assert.ok(label.props.className.includes("group-hover:visible"))
+    assert.ok(label.props.className.includes("group-focus-visible:visible"))
+  })
+  assert.equal(events.at(-1).props.style.left, "100%")
+  assert.ok(buttons.at(-1).props.title.startsWith("Vernal Equinox"))
+  buttons[0].props.onClick()
+  assert.equal(selected, milestones.find((milestone) => milestone.id === 3))
+  assert.ok(findElements(buttons[0], "span")[0].props.className.includes("bg-solara-accent"))
+  assert.ok(findElements(buttons.at(-1), "span")[0].props.className.includes("bg-solara-surface"))
   app.unmount()
 })
