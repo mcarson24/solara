@@ -65,7 +65,7 @@ export const FocusedCountdown = ({
           <div>
             <p className="text-solara-accent text-xs font-bold tracking-widest uppercase flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-solara-accent"></span>
-              Next Milestone
+              Focused Milestone
             </p>
 
             <h2

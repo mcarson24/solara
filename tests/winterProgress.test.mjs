@@ -1,0 +1,156 @@
+import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
+import { test } from "node:test"
+import { runInNewContext } from "node:vm"
+import ts from "typescript"
+
+process.env.TZ = "America/New_York"
+
+const loadModule = (path, imports = {}) => {
+  const source = readFileSync(new URL(path, import.meta.url), "utf8")
+  const { outputText } = ts.transpileModule(source, {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      jsx: ts.JsxEmit.ReactJSX,
+    },
+  })
+  const exports = {}
+  runInNewContext(outputText, {
+    exports,
+    Date,
+    window: { setTimeout, clearTimeout },
+    require: (name) => {
+      assert.ok(name in imports, `Unexpected import: ${name}`)
+      return imports[name]
+    },
+  })
+  return exports
+}
+
+const mountProgress = (t, date, milestones = [], onSelectMilestone = () => {}) => {
+  t.mock.timers.enable({
+    apis: ["Date", "setTimeout"],
+    now: new Date(date).getTime(),
+  })
+  const { getWinterProgress } = loadModule("../src/utils/winterProgress.ts")
+  let current
+  let cleanup
+  let updates = 0
+  const { WinterProgress } = loadModule(
+    "../src/components/WinterProgress.tsx",
+    {
+      react: {
+        useState: (initialize) => {
+          current = initialize()
+          return [current, (next) => {
+            current = next
+            updates += 1
+          }]
+        },
+        useEffect: (effect) => { cleanup = effect() },
+      },
+      "react/jsx-runtime": {
+        jsx: (type, props) => ({ type, props }),
+        jsxs: (type, props) => ({ type, props }),
+      },
+      "../utils/winterProgress": { getWinterProgress },
+    },
+  )
+  const tree = WinterProgress({ milestones, onSelectMilestone })
+  return {
+    tree,
+    progress: () => getWinterProgress(current),
+    updates: () => updates,
+    unmount: () => cleanup(),
+  }
+}
+
+test("updates at midnight, not before, and schedules the following midnight", (t) => {
+  const app = mountProgress(t, "2027-01-01T23:59:59")
+  assert.equal(app.progress().completedDays, 11)
+  t.mock.timers.tick(999)
+  assert.equal(app.updates(), 0)
+  t.mock.timers.tick(1)
+  assert.equal(app.updates(), 1)
+  assert.equal(app.progress().completedDays, 12)
+  assert.equal(app.progress().percentage, 12 / 89 * 100)
+  t.mock.timers.tick(24 * 60 * 60 * 1000)
+  assert.equal(app.updates(), 2)
+  assert.equal(app.progress().completedDays, 13)
+  app.unmount()
+})
+
+test("clears the next scheduled update when unmounted", (t) => {
+  const app = mountProgress(t, "2027-01-01T23:59:59")
+  app.unmount()
+  t.mock.timers.tick(2 * 24 * 60 * 60 * 1000)
+  assert.equal(app.updates(), 0)
+})
+
+test("schedules a 23-hour day correctly when daylight saving starts", (t) => {
+  const app = mountProgress(t, "2027-03-13T23:59:59")
+  t.mock.timers.tick(1000)
+  assert.equal(app.updates(), 1)
+  assert.equal(app.progress().completedDays, 83)
+  t.mock.timers.tick(23 * 60 * 60 * 1000 - 1)
+  assert.equal(app.updates(), 1)
+  t.mock.timers.tick(1)
+  assert.equal(app.updates(), 2)
+  assert.equal(app.progress().completedDays, 84)
+  app.unmount()
+})
+
+test("stays at zero before winter and begins counting days after the start", (t) => {
+  const app = mountProgress(t, "2026-12-20T23:59:59")
+  assert.equal(app.progress().percentage, 0)
+  t.mock.timers.tick(1000)
+  assert.equal(app.progress().percentage, 0)
+  t.mock.timers.tick(24 * 60 * 60 * 1000)
+  assert.equal(app.progress().completedDays, 1)
+  app.unmount()
+})
+
+test("reaches 100% at March 20 midnight and stays capped afterward", (t) => {
+  const app = mountProgress(t, "2027-03-19T23:59:59")
+  assert.ok(app.progress().percentage < 100)
+  t.mock.timers.tick(1000)
+  assert.equal(app.progress().completedDays, 89)
+  assert.equal(app.progress().percentage, 100)
+  t.mock.timers.tick(24 * 60 * 60 * 1000)
+  assert.equal(app.progress().percentage, 100)
+  app.unmount()
+})
+
+const findElements = (node, type) => {
+  if (!node || typeof node !== "object") return []
+  if (Array.isArray(node)) return node.flatMap((child) => findElements(child, type))
+  return [
+    ...(node.type === type ? [node] : []),
+    ...findElements(node.props?.children, type),
+  ]
+}
+
+test("positions all 13 fractions chronologically and selects the original milestone", (t) => {
+  const milestones = JSON.parse(readFileSync(
+    new URL("../src/data/milestones.json", import.meta.url), "utf8",
+  ))
+  let selected
+  const app = mountProgress(t, "2027-02-03T12:00:00", milestones, (milestone) => {
+    selected = milestone
+  })
+  const markers = findElements(app.tree, "li")
+  const buttons = findElements(app.tree, "button")
+  const expected = [
+    [1, 10], [1, 5], [1, 4], [3, 10], [1, 3], [2, 5], [1, 2],
+    [3, 5], [2, 3], [7, 10], [3, 4], [4, 5], [9, 10],
+  ]
+  assert.equal(markers.length, 13)
+  expected.forEach(([n, d], index) => {
+    assert.ok(Math.abs(parseFloat(markers[index].props.style.left) - n / d * 100) < 1e-10)
+    assert.ok(buttons[index].props["aria-label"].startsWith(`${n}/${d} of winter complete`))
+    assert.equal(buttons[index].props["aria-label"].includes(", reached"), index <= 6)
+  })
+  buttons[6].props.onClick()
+  assert.equal(selected, milestones.find((milestone) => milestone.id === 2))
+  app.unmount()
+})

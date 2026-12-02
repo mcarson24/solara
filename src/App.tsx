@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { Header } from "./components/Header"
 import { FocusedCountdown } from "./components/FocusedCountdown"
+import { WinterProgress } from "./components/WinterProgress"
 import { MilestoneList } from "./components/MilestoneList"
 import { type Milestone } from "./types/Milestone"
 import { CalendarArrowRight } from "lucide-react"
@@ -57,7 +58,7 @@ export default () => {
 
   const upcomingMilestones = () => {
     return [...milestones]
-      .filter((milestone) => new Date() < new Date(milestone.date)) // Remove milestones that have passed.
+      .filter((milestone) => new Date(2026, 12, 15) < new Date(milestone.date)) // Remove milestones that have passed.
       .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()) // Order milestones by date (nearest to furthest away)
   }
 
@@ -111,6 +112,10 @@ export default () => {
               timelineVisible={timelineVisible}
               onTimelineToggle={onTimelineToggle}
             ></FocusedCountdown>
+            <WinterProgress
+              milestones={milestones}
+              onSelectMilestone={updateFocusMilestone}
+            />
           </div>
           {timelineVisible && (
             <aside
