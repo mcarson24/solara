@@ -3,83 +3,23 @@ import { Header } from "./components/Header"
 import { FocusedCountdown } from "./components/FocusedCountdown"
 import { WinterProgress } from "./components/WinterProgress"
 import { MilestoneList } from "./components/MilestoneList"
-import { type Milestone } from "./types/Milestone"
+import { useMilestones } from "./hooks/useMilestones"
 import { CalendarArrowRight } from "lucide-react"
-import milestoneData from "./data/milestones.json"
 import { Timeline } from "@calendarjs/react"
 import "@calendarjs/ce/dist/style.css"
 
 import "./index.css"
 
-const PINNED_MILESTONES_KEY = "solara:pinned-milestones"
-
-const readPinnedMilestoneIds = (): number[] => {
-  if (typeof window === "undefined") return []
-
-  try {
-    const rawMilestones = window.localStorage.getItem(PINNED_MILESTONES_KEY)
-    if (!rawMilestones) return []
-
-    const parsedMilestones = JSON.parse(rawMilestones)
-    if (!Array.isArray(parsedMilestones)) return []
-
-    return parsedMilestones.filter((id): id is number => typeof id === "number")
-  } catch {
-    return []
-  }
-}
-
-const writePinnedMilestoneIds = (milestones: Milestone[]) => {
-  if (typeof window === "undefined") return
-
-  const pinnedIds = milestones
-    .filter((milestone) => milestone.pinned)
-    .map((milestone) => milestone.id)
-
-  window.localStorage.setItem(PINNED_MILESTONES_KEY, JSON.stringify(pinnedIds))
-}
-
-const initialMilestones = (): Milestone[] => {
-  const pinnedIds = new Set(readPinnedMilestoneIds())
-
-  return (milestoneData as Milestone[]).map((milestone) => ({
-    ...milestone,
-    pinned: pinnedIds.has(milestone.id),
-  }))
-}
-
 export default () => {
-  const [milestones, setMilestones] = useState<Milestone[]>(initialMilestones)
-  const [focusedMilestone, setfocusedMilestone] = useState(milestones[0])
+  const {
+    milestones,
+    focusedMilestone,
+    upcomingMilestones,
+    orderedMilestones,
+    focusMilestone,
+    togglePinned,
+  } = useMilestones()
   const [timelineVisible, setTimelineVisible] = useState(false)
-
-  const updateFocusMilestone = (milestone: Milestone) =>
-    setfocusedMilestone(milestone)
-
-  const upcomingMilestones = () => {
-    return [...milestones]
-      .filter((milestone) => new Date() < new Date(milestone.date)) // Remove milestones that have passed.
-      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()) // Order milestones by date (nearest to furthest away)
-  }
-
-  const orderedMilestones = () => {
-    return [...upcomingMilestones()].sort(
-      (a, b) => Number(b.pinned) - Number(a.pinned),
-    ) // Sort milestones by pinned status
-  }
-
-  const togglePinned = (id: number) => {
-    setMilestones((current) => {
-      const next = current.map((milestone) =>
-        milestone.id === id
-          ? { ...milestone, pinned: !milestone.pinned }
-          : milestone,
-      )
-
-      writePinnedMilestoneIds(next)
-      return next
-    })
-  }
 
   const onTimelineToggle = () => setTimelineVisible(!timelineVisible)
 
@@ -114,7 +54,7 @@ export default () => {
             ></FocusedCountdown>
             <WinterProgress
               milestones={milestones}
-              onSelectMilestone={updateFocusMilestone}
+              onSelectMilestone={focusMilestone}
             />
           </div>
           {timelineVisible && (
@@ -131,7 +71,7 @@ export default () => {
                 <span>Upcoming milestones</span>
               </h2>
               <Timeline
-                data={upcomingMilestones().slice(0, 5)}
+                data={upcomingMilestones.slice(0, 5)}
                 format="MMMM DD"
                 align="right"
               />
@@ -139,9 +79,9 @@ export default () => {
           )}
         </div>
         <MilestoneList
-          milestones={orderedMilestones()}
+          milestones={orderedMilestones}
           onTogglePinned={togglePinned}
-          onUpdateFocusMilestone={updateFocusMilestone}
+          onUpdateFocusMilestone={focusMilestone}
           focusedMilestoneId={focusedMilestone.id}
         />
 
