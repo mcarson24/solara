@@ -21,11 +21,19 @@ export const Header = () => {
         <button
           type="button"
           onClick={toggleTheme}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-solara-border bg-solara-surface text-solara-foreground transition hover:bg-solara-hover hover:text-solara-accent"
-          aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-          title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-solara-border bg-solara-surface text-solara-foreground transition hover:cursor-pointer hover:bg-solara-hover hover:text-solara-accent"
+          aria-label={
+            theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+          }
+          title={
+            theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+          }
         >
-          {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+          {theme === "dark" ? (
+            <Sun className="h-5 w-5" />
+          ) : (
+            <Moon className="h-5 w-5" />
+          )}
         </button>
       </div>
     </header>
