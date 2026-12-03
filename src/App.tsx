@@ -61,7 +61,7 @@ export default () => {
             <aside
               id="upcoming-timeline"
               aria-labelledby="upcoming-timeline-title"
-              className="min-w-0 rounded-2xl border border-solara-border bg-solara-surface p-4 sm:p-6 min-[1100px]:border-0 min-[1100px]:bg-transparent min-[1100px]:p-0 min-[1100px]:px-2"
+              className="min-w-0 rounded-2xl border border-solara-border bg-solara-surface p-4 sm:p-6 min-[1100px]:grid min-[1100px]:grid-rows-[auto_minmax(0,1fr)] min-[1100px]:border-0 min-[1100px]:bg-transparent min-[1100px]:p-0 min-[1100px]:px-2"
             >
               <h2
                 id="upcoming-timeline-title"
@@ -71,6 +71,7 @@ export default () => {
                 <span>Upcoming milestones</span>
               </h2>
               <Timeline
+                className="upcoming-timeline-content"
                 data={upcomingMilestones.slice(0, 5)}
                 format="MMMM DD"
                 align="right"

@@ -47,3 +47,25 @@
 .lm-timeline-data[data-align="right"] .lm-timeline-item[data-bullet]::before {
   margin-right: -115px;
 }
+
+@media (min-width: 1100px) {
+  #upcoming-timeline .upcoming-timeline-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  #upcoming-timeline .lm-timeline {
+    flex: 1;
+    min-height: 0;
+  }
+
+  #upcoming-timeline .lm-timeline-data {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #upcoming-timeline .lm-timeline-item {
+    flex: 1;
+  }
+}
