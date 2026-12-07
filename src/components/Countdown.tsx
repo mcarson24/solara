@@ -21,11 +21,8 @@ export const CountdownRenderer = ({
       id="featured-countdown"
       className="flex items-center gap-1 sm:gap-2 lg:gap-3 2xl:gap-5 mt-10"
     >
-      <div className="flex flex-col gap-1">
-        <span
-          className={numberClasses}
-          data-unit="days"
-        >
+      <div className={`flex flex-col gap-1 ${days === 0 ? "hidden" : ""}`}>
+        <span className={numberClasses} data-unit="days">
           {days}
         </span>
         <span className="text-solara-muted text-[9px] tracking-[2px] font-bold">
@@ -33,13 +30,14 @@ export const CountdownRenderer = ({
         </span>
       </div>
 
-      <span className="text-2xl text-solara-muted/50 pb-4">:</span>
+      <span
+        className={`text-2xl text-solara-muted/50 pb-4 ${days === 0 ? "hidden" : ""}`}
+      >
+        :
+      </span>
 
       <div className="flex flex-col gap-1">
-        <span
-          className={numberClasses}
-          data-unit="hours"
-        >
+        <span className={numberClasses} data-unit="hours">
           {hours}
         </span>
         <span className="text-solara-muted text-[9px] tracking-[2px] font-bold">
